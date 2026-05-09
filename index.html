@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>منصة نور المعرفة</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Arial';
+    direction:rtl;
+    background:#f4f6f8;
+}
+
+/* صفحات */
+.page{
+    display:none;
+    padding:20px;
+}
+
+.active{
+    display:block;
+}
+
+/* صندوق */
+.box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    max-width:800px;
+    margin:auto;
+}
+
+/* زر */
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#6c8cd5;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#4f6bb3;
+}
+
+input{
+    padding:10px;
+    width:100%;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+h1,h2{
+    text-align:center;
+    color:#333;
+}
+
+.timer{
+    font-size:20px;
+    color:red;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- تسجيل الدخول -->
+<div class="page active" id="login">
+    <div class="box">
+        <h1>منصة نور المعرفة</h1>
+        <input type="text" id="studentName" placeholder="اكتب اسمك">
+        <button onclick="login()">دخول</button>
+    </div>
+</div>
+
+<!-- الدرس -->
+<div class="page" id="lesson">
+    <div class="box">
+        <h2>موضوع الدرس</h2>
+
+        <p>تكنولوجيا التعليم ببساطة هي استخدام التكنولوجيا علشان نسهّل ونطوّر عملية التعليم 👩‍💻📚</p>
+
+        <p>💡 يعني إيه تكنولوجيا التعليم؟</p>
+        <p>هي دمج بين التعليم والتكنولوجيا (موبايل – كمبيوتر – إنترنت)</p>
+
+        <p>🧠 أمثلة:</p>
+        <ul>
+            <li>منصات التعليم الإلكتروني</li>
+            <li>فيديوهات الشرح</li>
+            <li>السبورة الذكية</li>
+            <li>التعلم عن بُعد</li>
+        </ul>
+
+        <p>🎯 الأهداف:</p>
+        <ul>
+            <li>تبسيط المعلومات</li>
+            <li>توفير وقت وجهد</li>
+            <li>زيادة التفاعل</li>
+        </ul>
+
+        <iframe width="100%" height="300"
+        src="https://www.youtube.com/embed/videoseries?list=PLI_jo2dA6B77XqgwNtycm-ubAjZ4LD1pL">
+        </iframe>
+
+        <br><br>
+        <button onclick="nextPage('quiz')">ابدأ الاختبار</button>
+    </div>
+</div>
+
+<!-- الاختبار -->
+<div class="page" id="quiz">
+    <div class="box">
+        <h2>الاختبار</h2>
+
+        <div class="timer" id="timer">10:00</div>
+
+        <form id="quizForm">
+
+            <p>1- تكنولوجيا التعليم تعني:</p>
+            <input type="radio" name="q1" value="1"> استخدام التكنولوجيا في التعليم<br>
+            <input type="radio" name="q1" value="0"> اللعب فقط<br>
+
+            <p>2- من أمثلة تكنولوجيا التعليم:</p>
+            <input type="radio" name="q2" value="1"> الفيديوهات التعليمية<br>
+            <input type="radio" name="q2" value="0"> الكتب فقط<br>
+
+            <p>3- الهدف منها:</p>
+            <input type="radio" name="q3" value="1"> تسهيل التعلم<br>
+            <input type="radio" name="q3" value="0"> تعقيد التعليم<br>
+
+            <p>4- من المكونات:</p>
+            <input type="radio" name="q4" value="1"> الأجهزة<br>
+            <input type="radio" name="q4" value="0"> لا شيء<br>
+
+            <p>5- التعلم عن بعد يعني:</p>
+            <input type="radio" name="q5" value="1"> التعلم عبر الإنترنت<br>
+            <input type="radio" name="q5" value="0"> الحضور فقط<br>
+
+            <p>6- من المميزات:</p>
+            <input type="radio" name="q6" value="1"> التفاعل<br>
+            <input type="radio" name="q6" value="0"> الملل<br>
+
+            <p>7- من العيوب:</p>
+            <input type="radio" name="q7" value="1"> يحتاج إنترنت<br>
+            <input type="radio" name="q7" value="0"> لا يحتاج شيء<br>
+
+            <p>8- الطالب في النظام:</p>
+            <input type="radio" name="q8" value="1"> يتفاعل<br>
+            <input type="radio" name="q8" value="0"> لا يشارك<br>
+
+            <p>9- المعلم دوره:</p>
+            <input type="radio" name="q9" value="1"> التوجيه<br>
+            <input type="radio" name="q9" value="0"> لا شيء<br>
+
+            <p>10- التكنولوجيا تجعل التعلم:</p>
+            <input type="radio" name="q10" value="1"> ممتع<br>
+            <input type="radio" name="q10" value="0"> ممل<br>
+
+        </form>
+
+        <br><button onclick="submitQuiz()">إنهاء</button>
+    </div>
+</div>
+
+<!-- النتيجة -->
+<div class="page" id="result">
+    <div class="box">
+        <h2 id="resultText"></h2>
+        <button onclick="nextPage('certificate')">عرض الشهادة</button>
+    </div>
+</div>
+
+<!-- الشهادة -->
+<div class="page" id="certificate">
+    <div class="box">
+        <h2>شهادة تقدير</h2>
+        <p id="certText"></p>
+
+        <button onclick="nextPage('rate')">تقييم المنصة</button>
+    </div>
+</div>
+
+<!-- التقييم -->
+<div class="page" id="rate">
+    <div class="box">
+        <h2>قيم المنصة من 10</h2>
+        <input type="number" id="rating" min="1" max="10">
+        <button onclick="finish()">إرسال</button>
+    </div>
+</div>
+
+<!-- النهاية -->
+<div class="page" id="end">
+    <div class="box">
+        <h2>شكراً لاستخدامك منصة نور المعرفة ❤️</h2>
+        <p id="finalText"></p>
+    </div>
+</div>
+
+<script>
+
+let studentName="";
+let time=600;
+let timerInterval;
+
+function login(){
+    studentName=document.getElementById("studentName").value;
+    if(studentName==""){
+        alert("اكتب اسمك");
+        return;
+    }
+    nextPage('lesson');
+}
+
+function nextPage(page){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+
+    if(page=="quiz"){
+        startTimer();
+    }
+}
+
+function startTimer(){
+    timerInterval=setInterval(()=>{
+        time--;
+        let m=Math.floor(time/60);
+        let s=time%60;
+        document.getElementById("timer").innerText=m+":"+(s<10?"0"+s:s);
+
+        if(time<=0){
+            clearInterval(timerInterval);
+            submitQuiz();
+        }
+    },1000);
+}
+
+function submitQuiz(){
+    clearInterval(timerInterval);
+
+    let score=0;
+    let form=document.forms["quizForm"];
+
+    for(let i=1;i<=10;i++){
+        let q=form["q"+i];
+        if(q){
+            for(let r of q){
+                if(r.checked){
+                    score+=parseInt(r.value);
+                }
+            }
+        }
+    }
+
+    document.getElementById("resultText").innerText=
+    studentName + " نتيجتك: " + score + " من 10";
+
+    nextPage('result');
+
+    document.getElementById("certText").innerText=
+    "تشهد منصة نور المعرفة أن الطالب/ة " + studentName +
+    " قد أتم بنجاح درس تكنولوجيا التعليم.";
+}
+
+function finish(){
+    let rate=document.getElementById("rating").value;
+    document.getElementById("finalText").innerText=
+    "تقييمك: " + rate + "/10 🌟";
+
+    nextPage('end');
+}
+
+</script>
+
+</body>
+</html>
